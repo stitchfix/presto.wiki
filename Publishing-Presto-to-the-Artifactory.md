@@ -17,7 +17,7 @@ git checkout 0.xxx-ty.y
 ```
 and create a branch from that tag
 ```
-git checkout -b release-0.xxx-ty.y
+git checkout -b release-0.xxx-t.y.y
 ```
 
 On that branch you need to add and modify some config files. You can cherry-pick the commit [aa9f4cd265](https://github.com/stitchfix/presto/commit/aa9f4cd265) or follow the manual steps below.
