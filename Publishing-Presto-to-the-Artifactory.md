@@ -123,4 +123,7 @@ Then go to http://aa-jenkins.vertigo.stitchfix.com:8080/view/platform-infra/job/
 
 Make sure that the script value SOURCE_BRANCH is pointing to the branch you have modified. Then run the job.
 
-When the job is finished, you should see the new version at http://artifactory.vertigo.stitchfix.com/artifactory/webapp/#/artifacts/browse/tree/General/snapshots/com/facebook/presto
+When the job is finished, you should see the new version at 
+http://artifactory.vertigo.stitchfix.com/artifactory/webapp/#/artifacts/browse/tree/General/releases/com/facebook/presto
+if you published a snapshot version instead, it will end up at 
+http://artifactory.vertigo.stitchfix.com/artifactory/webapp/#/artifacts/browse/tree/General/snapshots/com/facebook/presto
