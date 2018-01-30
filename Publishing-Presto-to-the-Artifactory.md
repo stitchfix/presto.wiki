@@ -20,7 +20,10 @@ and create a branch from that tag
 git checkout -b release-0.xxx-ty.y
 ```
 
-On that branch, add the snippet
+On that branch you need to add and modify some config files. You can cherry-pick the commit [aa9f4cd265](https://github.com/stitchfix/presto/commit/aa9f4cd265) or follow the manual steps below.
+
+### Manual config settings
+Add the snippet
 ```
     <!-- Credentials go into settings.xml -->
     <distributionManagement>
@@ -119,11 +122,13 @@ and
 
 Then commit these files and push the branch to the Stitch Fix Presto repository.
 
-Then go to http://aa-jenkins.vertigo.stitchfix.com:8080/view/platform-infra/job/presto-server-build/
+### Building on Jenkins
+Go to http://aa-jenkins.vertigo.stitchfix.com:8080/view/platform-infra/job/presto-server-build/
 
 Make sure that the script value SOURCE_BRANCH is pointing to the branch you have modified. Then run the job.
 
 When the job is finished, you should see the new version at 
 http://artifactory.vertigo.stitchfix.com/artifactory/webapp/#/artifacts/browse/tree/General/releases/com/facebook/presto
-if you published a snapshot version instead, it will end up at 
+
+If you published a snapshot version instead, it will end up at 
 http://artifactory.vertigo.stitchfix.com/artifactory/webapp/#/artifacts/browse/tree/General/snapshots/com/facebook/presto
