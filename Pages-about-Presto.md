@@ -8,6 +8,9 @@ https://github.com/stitchfix/aa-wiki/wiki/Setting-up-a-Presto-instance-on-your-l
 Building the Presto AMI image with Pearl:<br>
 https://github.com/stitchfix/pearlshell/tree/sf-presto-master_branch
 
+Pearl bubble:<br>
+https://pearl.daylight.stitchfix.com/bubbles/sf-presto-master
+
 Current presto deployment: <br>
 https://eve.daylight.stitchfix.com/specs/presto-master <br>
 https://eve.daylight.stitchfix.com/specs/presto-worker <br>
