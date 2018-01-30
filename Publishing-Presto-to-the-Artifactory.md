@@ -41,7 +41,7 @@ to `pom.xml`.
 
 Then in the root directory add the files
 
-**`precreds.bash`**
+**`prepcreds.bash`**
 ```
 #!/bin/bash
 
