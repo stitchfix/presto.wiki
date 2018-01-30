@@ -1,0 +1,105 @@
+Choose which branch to build. We normally want the latest teradata release, which is of the form `0.xxx-ty.y`.
+There should be a corresponding branch `release-0.xxx-t`.
+
+On that branch, add the snippet
+```
+    <!-- Credentials go into settings.xml -->
+    <distributionManagement>
+        <snapshotRepository>
+            <id>artifactory-snapshots</id>
+            <url>http://artifactory.vertigo.stitchfix.com/artifactory/snapshots</url>
+        </snapshotRepository>
+        <repository>
+            <id>artifactory-releases</id>
+            <url>http://artifactory.vertigo.stitchfix.com/artifactory/releases</url>
+        </repository>
+    </distributionManagement>
+```
+to `pom.xml`.
+
+Then in the root directory add the files
+
+**`precreds.bash`**
+```
+#!/bin/bash
+
+# Prepare a credentials file so we can publish to artifactory.  
+# For now making a call and updating the gradle properties with 
+# the right value.  
+
+CURRENT_RESULT=$(curl http://vault.vertigo.stitchfix.com/secure/flotilla-auto)
+sed "s/dummy/$CURRENT_RESULT/" settings.xml > settings.xml2
+mv settings.xml2 settings.xml 
+echo "Credentials file saved"
+```
+
+and 
+
+**`settings.xml`**
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.1.0 http://maven.apache.org/xsd/settings-1.1.0.xsd"
+          xmlns="http://maven.apache.org/SETTINGS/1.1.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <!-- Settings for publishing to artifactory at stitchfix as of Sept 6, 2016.  Add these settings
+         by running maven <goals> -settings settings.xml  (use double dash settings) -->
+    <servers>
+        <server>
+            <username>flotilla</username>
+            <password>dummy</password>
+            <id>artifactory-releases</id>
+        </server>
+        <server>
+            <username>flotilla</username>
+            <password>dummy</password>
+            <id>artifactory-snapshots</id>
+        </server>
+    </servers>
+    <profiles>
+        <profile>
+            <repositories>
+                <repository>
+                    <snapshots>
+                        <enabled>false</enabled>
+                    </snapshots>
+                    <id>artifactory-releases</id>
+                    <name>artifactory-releases</name>
+                    <url>http://artifactory.vertigo.stitchfix.com/artifactory/releases</url>
+                </repository>
+                <repository>
+                    <snapshots/>
+                    <id>artifactory-snapshots</id>
+                    <name>artifactory-snapshots</name>
+                    <url>http://artifactory.vertigo.stitchfix.com/artifactory/snapshots</url>
+                </repository>
+            </repositories>
+            <pluginRepositories>
+                <pluginRepository>
+                    <snapshots>
+                        <enabled>false</enabled>
+                    </snapshots>
+                    <id>central</id>
+                    <name>plugins-release</name>
+                    <url>http://artifactory.vertigo.stitchfix.com/artifactory/plugins-release</url>
+                </pluginRepository>
+                <pluginRepository>
+                    <snapshots/>
+                    <id>snapshots</id>
+                    <name>plugins-snapshot</name>
+                    <url>http://artifactory.vertigo.stitchfix.com/artifactory/plugins-snapshot</url>
+                </pluginRepository>
+            </pluginRepositories>
+            <id>artifactory</id>
+        </profile>
+    </profiles>
+    <activeProfiles>
+        <activeProfile>artifactory</activeProfile>
+    </activeProfiles>
+</settings>
+```
+
+Then go to http://aa-jenkins.vertigo.stitchfix.com:8080/view/platform-infra/job/presto-server-build/
+
+Make sure that the script value SOURCE_BRANCH is pointing to the branch you have modified. Then run the job.
+
+When the job is finished, you should see the new version at http://artifactory.vertigo.stitchfix.com/artifactory/webapp/#/artifacts/browse/tree/General/snapshots/com/facebook/presto
