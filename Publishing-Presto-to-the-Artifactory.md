@@ -1,5 +1,24 @@
-Choose which branch to build. We normally want the latest teradata release, which is of the form `0.xxx-ty.y`.
-There should be a corresponding branch `release-0.xxx-t`.
+Choose which branch to build. We normally want the latest teradata release, which is of the form `0.xxx-ty.y`. Look through https://github.com/Teradata/presto/releases to find it.
+There should be a corresponding branch `release-0.xxx-t`. You may then need to update the Stitch Fix Presto repository, if it does not have this tag.
+
+```
+git clone git@github.com:stitchfix/presto.git
+cd presto
+git remote add upstream git@github.com:Teradata/presto.git
+git fetch upstream
+git checkout release-0.xxx-t
+git rebase upstream/release-0.xxx-t
+git push
+```
+
+You should then be able to checkout the tagged release
+```
+git checkout 0.xxx-ty.y
+```
+and create a branch from that tag
+```
+git checkout -b release-0.xxx-ty.y
+```
 
 On that branch, add the snippet
 ```
@@ -97,6 +116,8 @@ and
     </activeProfiles>
 </settings>
 ```
+
+Then commit these files and push the branch to the Stitch Fix Presto repository.
 
 Then go to http://aa-jenkins.vertigo.stitchfix.com:8080/view/platform-infra/job/presto-server-build/
 
