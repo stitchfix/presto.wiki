@@ -17,3 +17,7 @@ https://eve.daylight.stitchfix.com/specs/presto-worker <br>
 
 Cluster maintenance: <br>
 https://github.com/stitchfix/cleanroom/wiki/Presto-Runbook
+
+Other repos: <br>
+[presto-query-logger](https://github.com/stitchfix/presto-query-logger)
+[presto-kinesis](https://github.com/stitchfix/presto-kinesis)
