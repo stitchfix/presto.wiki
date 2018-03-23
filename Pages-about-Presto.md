@@ -1,6 +1,6 @@
 Deploying the SF presto-server build to the Artifactory:<br>
 https://github.com/stitchfix/presto/wiki/Publishing-Presto-to-the-Artifactory <br>
-http://aa-jenkins.vertigo.stitchfix.com:8080/view/platform-infra/job/presto-server-build/
+https://uhura.daylight.stitchfix.com/workflows/presto-server-build
 
 Running a local Presto server (dev only):<br>
 https://github.com/stitchfix/aa-wiki/wiki/Setting-up-a-Presto-instance-on-your-local-machine
