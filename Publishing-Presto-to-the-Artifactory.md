@@ -122,8 +122,8 @@ and
 
 Then commit these files and push the branch to the Stitch Fix Presto repository.
 
-### Building on Jenkins
-Go to http://aa-jenkins.vertigo.stitchfix.com:8080/view/platform-infra/job/presto-server-build/
+### Building on Uhura
+Go to https://uhura.daylight.stitchfix.com/workflows/presto-server-build
 
 Make sure that the script value SOURCE_BRANCH is pointing to the branch you have modified. Then run the job.
 
