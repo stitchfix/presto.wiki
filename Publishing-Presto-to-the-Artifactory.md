@@ -123,7 +123,7 @@ and
 Then commit these files and push the branch to the Stitch Fix Presto repository.
 
 ### Building on Uhura
-Go to https://uhura.daylight.stitchfix.com/workflows/presto-server-build
+Go to https://uhura.daylight.stitchfix.com/workflows/presto-server-build (See [Uhura-build-definition](https://github.com/stitchfix/presto/wiki/Uhura-build-definition) for the original build definition.)
 
 Make sure that the script value SOURCE_BRANCH is pointing to the branch you have modified. Then run the job.
 
