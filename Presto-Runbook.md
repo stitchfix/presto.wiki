@@ -4,7 +4,12 @@
 
 We have two clusters, `presto` (for AA) and `presto-partners` (for Looker). Each is comprised of one master and several worker nodes.
 
-Presto UI: [Presto UI](http://presto.vertigo.stitchfix.com:8889/)
+[Presto UI](http://presto.vertigo.stitchfix.com:8889/)  
+[Cloudwatch](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards:name=Presto-Clusters)
+
+Kafka topics:  
+http://dmv.keyhole.vertigo.stitchfix.com/#/topics/aa.presto  
+http://dmv.keyhole.vertigo.stitchfix.com/#/topics/aa.presto-partners.query_log
 
 See https://github.com/stitchfix/presto/wiki/Pages-about-Presto for build / deployment.
 
@@ -12,7 +17,7 @@ See https://github.com/stitchfix/presto/wiki/Pages-about-Presto for build / depl
 
 ### Master versus Task nodes
 
-We use Presto in an EMR cluster.  The master node is the coordinator and is what serves up the presto UI.  All other nodes are worker nodes.  Most stuff you will do on the master node, but in some cases you'll need to go to one of the task nodes.  (see notes above on how to find these nodes)
+The master node is the coordinator and is what serves up the presto UI.  All other nodes are worker nodes.  Most stuff you will do on the master node, but in some cases you'll need to go to one of the task nodes.  (see notes above on how to find these nodes)
 
 ### Health info
 
@@ -34,9 +39,8 @@ Errors in last 200 lines of hive metastore log: 0
 
 ### Non Issues
 
-Queries from lethe often fail with internal errors because we are being throttled by Kinesis (they use
-the Kinesis Presto connector).  This just a fact of life due to the draconian ridiculously tiny
-read limits imposed by Kinesis.
+#### Partition Metadata Not Available
+This usually happens when reading from newish partitions of the datahighway, as Presto caches partition metadata, and write a lot of partitions from the datahighway, and then merge them via a spark job. This is tracked in https://github.com/stitchfix/datahighway/issues/206.
 
 ### Handling issues
 
@@ -52,8 +56,7 @@ Symptoms of serious server problems (one or more of the following):
  (this is caused by a cluster downsize which Presto does not handle very well)
  - People complain on the presto spark channel that queries are stalling or not running
 
-Solution is to restart presto server on the master node: `initctl restart presto-server` (it is a daemon,
-not a service).
+Solution is to restart presto server on the master node: `service sf-presto restart`.
 
 #### Error "too many errors talking to a worker node"
 
@@ -61,7 +64,7 @@ Look for the IP address in the exception message of one or more failed queries (
 
 1) If the instance has been disabled: the master node may not realize the node is lost.  In this case, restart presto on the master node so it will reset the discovery service.
 
-2) If the instance is still active, log into that instance, check the logs for errors, and restart presto-server on that instance.
+2) If the instance is still active, log into that instance, check the logs for errors, and restart presto-server on that instance (also `service sf-presto restart`).
 
 #### Metastore issues
 
