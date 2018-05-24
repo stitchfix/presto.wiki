@@ -19,6 +19,9 @@ See https://github.com/stitchfix/presto/wiki/Pages-about-Presto for build / depl
 
 The master node is the coordinator and is what serves up the presto UI.  All other nodes are worker nodes.  Most stuff you will do on the master node, but in some cases you'll need to go to one of the task nodes.  (see notes above on how to find these nodes)
 
+### Log directory
+`/var/presto/data/var/log` because ...
+
 ### Health info
 
 Getting info on health: use the Presto UI and the monitoring section on the AWS console page above.  If 
