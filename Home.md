@@ -17,8 +17,7 @@ Current presto deployment: <br>
 https://eve.daylight.stitchfix.com/specs/presto-master <br>
 https://eve.daylight.stitchfix.com/specs/presto-worker <br>
 
-Cluster maintenance: <br>
-https://github.com/stitchfix/presto/wiki/Presto-Runbook
+[Runbook](../Presto-Runbook)
 
 Other repos: <br>
 [presto-query-logger](https://github.com/stitchfix/presto-query-logger) <br>
