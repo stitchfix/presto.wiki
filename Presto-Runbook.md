@@ -47,8 +47,13 @@ This usually happens when reading from newish partitions of the datahighway, as 
 
 ### Handling issues
 
-The main ways to solve issues are: 1) killing problem queries, 2) restarting presto server on the master node,
-and 3) restarting the hive metastore process on the master node, or 4) restarting presto server on a task node.  These steps will fix almost everything except actual bugs in Presto or one of the connectors.  Most of the time you'll work on the master node but in one situation below, restart presto on a *task* node.
+The main ways to solve issues are: 
+1) killing problem queries
+2) restarting presto server on the master node
+3) restarting the hive metastore process on the master node
+4) restarting presto server on a task node  
+
+These steps will fix almost everything except actual bugs in Presto or one of the connectors.  Most of the time you'll work on the master node but in one situation below, restart presto on a *task* node.
 
 #### Server Issues
 
@@ -69,7 +74,10 @@ Look for the IP address in the exception message of one or more failed queries (
 
 2) If the instance is still active, log into that instance, check the logs for errors, and restart presto-server on that instance (also `service sf-presto restart`).
 
-#### Metastore issues
+#### Metastore issues (Most probably out of date.)
+
+(See https://github.com/stitchfix/aa-wiki/wiki/Data-Infrastructure-Runbook#hive-meta-store-service instead?)
+
 
 Lately the Presto hive metastore process has been more stable.  We also have the `hive-canary` cron job that
 pings the hive metastore with the test query every minute, and has the ability to kill/restart the process
