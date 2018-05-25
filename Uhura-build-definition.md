@@ -1,7 +1,7 @@
 ```yaml
 engine: jenkins
 name: presto-server-build
-owner_email: jennifer.thompson@stitchfix.com
+owner_email: compute-infrastructure@stitchfix.com
 description:
   |
     Build the Presto Server zip and deploy to the artifactory.
