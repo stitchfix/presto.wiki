@@ -14,6 +14,7 @@ https://eve.daylight.stitchfix.com/specs/presto-worker <br>
 
 Partners deployment:  
 https://pearl.daylight.stitchfix.com/bubbles/sf-presto-partners  
+http://presto-partners-master.vertigo.stitchfix.com:8889/
 https://eve.daylight.stitchfix.com/specs/presto-partners-master  
 https://eve.daylight.stitchfix.com/specs/presto-partners-worker  
 
