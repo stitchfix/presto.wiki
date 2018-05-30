@@ -8,7 +8,8 @@
 
 Other repos: [presto-query-logger](https://github.com/stitchfix/presto-query-logger), [~presto-kinesis~](https://github.com/stitchfix/presto-kinesis) (no longer used).
 
-|AA deployment | Partners deployment (for Looker)
+## Deployments
+|AA | Partners (for Looker)
 |------|----|
 |[UI](http://presto.vertigo.stitchfix.com:8889/) | [UI](http://presto-partners-master.vertigo.stitchfix.com:8889/)
 |[Pearlshell](https://pearl.daylight.stitchfix.com/bubbles/sf-presto-master)  | [Pearlshell](https://pearl.daylight.stitchfix.com/bubbles/sf-presto-partners)
