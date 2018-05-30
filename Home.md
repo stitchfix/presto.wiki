@@ -1,12 +1,12 @@
+## Wiki Pages
 
+[User Guide](https://github.com/stitchfix/aa-wiki/wiki/Presto-User-Guide)
 
 [Runbook](../Presto-Runbook)
 
 [Publishing to the Artifactory](../Publishing-Presto-to-the-Artifactory)
 
 [Running a local Presto server (dev only)](../Running-Presto-Locally)
-
-Other repos: [presto-query-logger](https://github.com/stitchfix/presto-query-logger), [~presto-kinesis~](https://github.com/stitchfix/presto-kinesis) (no longer used).
 
 ## Deployments
 |AA | Partners (for Looker)
@@ -15,4 +15,10 @@ Other repos: [presto-query-logger](https://github.com/stitchfix/presto-query-log
 |[Pearlshell](https://pearl.daylight.stitchfix.com/bubbles/sf-presto-master)  | [Pearlshell](https://pearl.daylight.stitchfix.com/bubbles/sf-presto-partners)
 |[Master node spec](https://eve.daylight.stitchfix.com/specs/presto-master)  | [Master node spec](https://eve.daylight.stitchfix.com/specs/presto-partners-master)
 |[Worker node spec](https://eve.daylight.stitchfix.com/specs/presto-worker)| [Worker node spec](https://eve.daylight.stitchfix.com/specs/presto-partners-worker)
+
+
+## Other repos
+[presto-query-logger](https://github.com/stitchfix/presto-query-logger)   
+[~presto-kinesis~](https://github.com/stitchfix/presto-kinesis) (no longer used).
+
 
