@@ -40,11 +40,6 @@ Errors in last 200 lines of hive metastore log: 0
 
 (if you read this script you can see the locations of the log files if you need to look deeper)
 
-### Non Issues
-
-#### Partition Metadata Not Available
-This usually happens when reading from newish partitions of the datahighway, as Presto caches partition metadata, and write a lot of partitions from the datahighway, and then merge them via a spark job. This is tracked in https://github.com/stitchfix/datahighway/issues/206.
-
 ### Handling issues
 
 The main ways to solve issues are: 
