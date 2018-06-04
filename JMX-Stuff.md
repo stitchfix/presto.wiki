@@ -7,3 +7,5 @@ Of interest are:
 * `select * from jmx.current."com.facebook.presto.memory:name=clustermemorymanager";`. This shows total cluster memory and queries killed due to out of memory errors.
 * `select * from jmx.current."java.lang:type=memory";`. This shows java memory stats on a per node basis, but it's hard to parse.
 * `select * from jmx.current."com.facebook.presto.failuredetector:name=heartbeatfailuredetector";`
+
+We use this Uhura job https://github.com/stitchfix/aa-infra/tree/master/jobs/jmx-to-cloudwatch to forward some metrics to Cloudwatch.
