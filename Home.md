@@ -18,6 +18,10 @@
 |[Master node spec](https://eve.daylight.stitchfix.com/specs/presto-master)  | [Master node spec](https://eve.daylight.stitchfix.com/specs/presto-partners-master)
 |[Worker node spec](https://eve.daylight.stitchfix.com/specs/presto-worker)| [Worker node spec](https://eve.daylight.stitchfix.com/specs/presto-partners-worker)
 
+## Monitoring
+[Query logs](https://kibana.daylight.stitchfix.com/_plugin/kibana/app/kibana#/dashboard/15147350-6aa5-11e8-a43d-65b35c46d948)  
+[Cloudwatch](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards:name=Presto-Clusters)
+
 
 ## Other repos
 [presto-query-logger](https://github.com/stitchfix/presto-query-logger)   
