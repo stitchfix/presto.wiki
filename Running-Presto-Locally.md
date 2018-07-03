@@ -74,6 +74,7 @@ EOF
 ```
 
 You should also be able to configure the data directory (where the logs get written to) with `node.data-dir` in  *`etc/node.properties`* but I got permissions errors when I tried.
+e.g. `node.data-dir=/<path-to-log-dir>/`
 
 ### Set Python version
 This doesn’t work with python 3 (see [ticket](https://github.com/prestodb/presto/issues/4678)), so if you are using pyenv set the version with `pyenv local 2.7.14` or similar in the presto-server directory.
