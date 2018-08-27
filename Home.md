@@ -2,13 +2,13 @@
 
 [User Guide](https://github.com/stitchfix/aa-wiki/wiki/Presto-User-Guide)
 
-[Runbook](../Presto-Runbook)
+[Runbook](Presto-Runbook)
 
-[Publishing to the Artifactory](../Publishing-Presto-to-the-Artifactory)
+[Publishing to the Artifactory](Publishing-Presto-to-the-Artifactory)
 
-[Deploying Presto](../Deploying-Presto)
+[Deploying Presto](Deploying-Presto)
 
-[Running a local Presto server (dev only)](../Running-Presto-Locally)
+[Running a local Presto server (dev only)](Running-Presto-Locally)
 
 
 ## Monitoring
