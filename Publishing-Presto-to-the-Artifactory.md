@@ -3,6 +3,8 @@ Choose which branch to build. We normally want the latest presto release, which 
 ### N.B.
 For historic reasons, this is a fork of the Teradata presto. However, that version appears to have been abandoned, so we now use the main presto project directly.
 
+### Updating
+
 You should then update the presto repo to get the latest upstream.
 ```
 git clone git@github.com:stitchfix/presto.git
