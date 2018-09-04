@@ -1,26 +1,35 @@
-Choose which branch to build. We normally want the latest teradata release, which is of the form `0.xxx-ty.y`. Look through https://github.com/Teradata/presto/releases to find it.
-There should be a corresponding branch `release-0.xxx-t`. You may then need to update the Stitch Fix Presto repository, if it does not have this tag.
+Choose which branch to build. We normally want the latest presto release, which is of the form `0.xxx`. Look through https://github.com/stitchfix/presto/releases to find it. Check the release notes for this release at https://prestodb.io/docs/current/release.html
 
+### N.B.
+For historic reasons, this is a fork of the Teradata presto. However, that version appears to have been abandoned, so we now use the main presto project directly.
+
+You should then update the presto repo to get the latest upstream.
 ```
 git clone git@github.com:stitchfix/presto.git
 cd presto
-git remote add upstream git@github.com:Teradata/presto.git
+git remote add upstream git@github.com:prestodb/presto.git
 git fetch upstream
-git checkout release-0.xxx-t
-git rebase upstream/release-0.xxx-t
+git rebase upstream/master
 git push
 ```
 
 You should then be able to checkout the tagged release
 ```
-git checkout 0.xxx-ty.y
+git checkout 0.209
 ```
 and create a branch from that tag
 ```
-git checkout -b release-0.xxx-t.y.y
+git checkout 0.209
+git checkout -b 0.209-sf
 ```
 
-On that branch you need to add and modify some config files. You can cherry-pick the commit [aa9f4cd265](https://github.com/stitchfix/presto/commit/aa9f4cd265) or follow the manual steps below.
+On that branch you need to add and modify some config files. You can cherry-pick the commit [aa9f4cd265](https://github.com/stitchfix/presto/commit/aa9f4cd265)  
+```
+git cherry-pick aa9f4cd2653b138e6f0a6da098ecaa84da25ccda
+git push --set-upstream origin 0.209-sf
+```
+
+or follow the manual steps below.
 
 ### Manual config settings
 Add the snippet
