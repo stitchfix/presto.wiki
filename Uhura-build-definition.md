@@ -9,7 +9,7 @@ description:
 
 workflow:
   params:
-    source_branch: release-0.167-t.1.0
+    source_branch: SET_ME
   tasks:
     - task_id: run
       parents: []
