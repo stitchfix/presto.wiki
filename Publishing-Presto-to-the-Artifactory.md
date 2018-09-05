@@ -5,24 +5,22 @@ For historic reasons, this is a fork of the Teradata presto. However, that versi
 
 ### Updating
 
-You should then update the presto repo to get the latest upstream.
 ```bash
+# You should update the presto repo to get the latest upstream.
 git clone git@github.com:stitchfix/presto.git
 cd presto
 git remote add upstream git@github.com:prestodb/presto.git
 git fetch upstream
 git rebase upstream/master
 git push
-git push origin --tags # needed for `git describe` to work, which becomes the version in the ui.
-```
+# git push doesn't push tags by default,
+# but they are needed for `git describe` to work, 
+# which becomes the version in the ui.
+git push origin --tags
 
-You should then be able to checkout the tagged release
-```bash
+# You should then be able to checkout the tagged release
 git checkout 0.209
-```
-and create a branch from that tag
-```bash
-git checkout 0.209
+# and create a branch from that tag
 git checkout -b 0.209-sf
 ```
 
