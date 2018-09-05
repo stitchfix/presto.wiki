@@ -13,6 +13,7 @@ git remote add upstream git@github.com:prestodb/presto.git
 git fetch upstream
 git rebase upstream/master
 git push
+git push origin --tags # needed for `git describe` to work, which becomes the version in the ui.
 ```
 
 You should then be able to checkout the tagged release
@@ -28,11 +29,6 @@ git checkout -b 0.209-sf
 On that branch you need to add and modify some config files. You can cherry-pick the commit [aa9f4cd265](https://github.com/stitchfix/presto/commit/aa9f4cd265)  
 ```
 git cherry-pick aa9f4cd2653b138e6f0a6da098ecaa84da25ccda
-# a hack to reset the date of the commit,
-# which in turn affects the results of git describe (but for some reason only on flotilla)
-# which in turn becomes the version in the jar manifest
-# which becomes the version that shows in the presto ui. blech.
-git commit --amend --reset-author 
 git push --set-upstream origin 0.209-sf
 ```
 
