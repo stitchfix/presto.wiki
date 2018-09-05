@@ -6,7 +6,7 @@ For historic reasons, this is a fork of the Teradata presto. However, that versi
 ### Updating
 
 You should then update the presto repo to get the latest upstream.
-```
+```bash
 git clone git@github.com:stitchfix/presto.git
 cd presto
 git remote add upstream git@github.com:prestodb/presto.git
@@ -17,17 +17,17 @@ git push origin --tags # needed for `git describe` to work, which becomes the ve
 ```
 
 You should then be able to checkout the tagged release
-```
+```bash
 git checkout 0.209
 ```
 and create a branch from that tag
-```
+```bash
 git checkout 0.209
 git checkout -b 0.209-sf
 ```
 
 On that branch you need to add and modify some config files. You can cherry-pick the commit [aa9f4cd265](https://github.com/stitchfix/presto/commit/aa9f4cd265)  
-```
+```bash
 git cherry-pick aa9f4cd2653b138e6f0a6da098ecaa84da25ccda
 git push --set-upstream origin 0.209-sf
 ```
@@ -36,7 +36,7 @@ or follow the manual steps below.
 
 ### Manual config settings
 Add the snippet
-```
+```xml
     <!-- Credentials go into settings.xml -->
     <distributionManagement>
         <snapshotRepository>
@@ -54,7 +54,7 @@ to `pom.xml`.
 Then in the root directory add the files
 
 **`prepcreds.bash`**
-```
+```bash
 #!/bin/bash
 
 # Prepare a credentials file so we can publish to artifactory.  
@@ -70,7 +70,7 @@ echo "Credentials file saved"
 and 
 
 **`settings.xml`**
-```
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <settings xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.1.0 http://maven.apache.org/xsd/settings-1.1.0.xsd"
           xmlns="http://maven.apache.org/SETTINGS/1.1.0"
