@@ -13,11 +13,11 @@ See also the [Presto Deployment Docs](https://prestodb.io/docs/current/installat
 * Python 2.x
 
 ### Download and unpack
-We use a version built from a Teradata fork (https://github.com/stitchfix/presto), which is more stable than the Facebook version. You can get it from the [Artifactory](http://artifactory.vertigo.stitchfix.com/artifactory/webapp/#/artifacts/browse/tree/General/releases/com/facebook/presto/presto-server).
+You can get it from the [Artifactory](http://artifactory.vertigo.stitchfix.com/artifactory/webapp/#/artifacts/browse/tree/General/releases/com/facebook/presto/presto-server).
 
 e.g.
 ```bash
-PRESTO_VERSION=0.167-t.1.0
+PRESTO_VERSION=0.209
 curl -O http://artifactory.vertigo.stitchfix.com/artifactory/releases/com/facebook/presto/presto-server/${PRESTO_VERSION}/presto-server-${PRESTO_VERSION}.tar.gz
 tar xvzf presto-server-$PRESTO_VERSION.tar.gz
 rm presto-server-$PRESTO_VERSION.tar.gz
