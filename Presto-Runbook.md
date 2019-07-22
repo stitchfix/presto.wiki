@@ -4,7 +4,8 @@
 
 We have two clusters, `presto` (for AA) and `presto-partners` (for Looker). Each is comprised of one master and several worker nodes.
 
-[Presto UI](http://presto.vertigo.stitchfix.com:8889/)  
+[Presto UI](http://presto.vertigo.stitchfix.com:8889/)
+[Presto Partners UI](http://presto-partners-master.vertigo.stitchfix.com:8889/ui/)
 [Cloudwatch](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards:name=Presto-Clusters)
 
 Kafka query log topics:  
