@@ -9,8 +9,8 @@ We have two clusters, `presto` (for AA) and `presto-partners` (for Looker). Each
 * [Cloudwatch](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#dashboards:name=Presto-Clusters)
 
 Kafka query log topics:  
-http://dmv.keyhole.vertigo.stitchfix.com/#/topics/aa.presto  
-http://dmv.keyhole.vertigo.stitchfix.com/#/topics/aa.presto-partners.query_log
+* http://dmv.keyhole.vertigo.stitchfix.com/#/topics/aa.presto  
+* http://dmv.keyhole.vertigo.stitchfix.com/#/topics/aa.presto-partners.query_log
 
 See https://github.com/stitchfix/presto/wiki/Pages-about-Presto for build / deployment.
 
