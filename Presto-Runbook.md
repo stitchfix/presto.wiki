@@ -62,24 +62,6 @@ Symptoms of serious server problems (one or more of the following):
 
 Solution is to restart presto server on the master node: `service sf-presto restart`.
 
-#### Error "too many errors talking to a worker node"
-
-Look for the IP address in the exception message of one or more failed queries (check several to see if it's the same instance).  It's easier to search for this using the Instances section of the EC2 console rather than EMR.
-
-1) If the instance has been disabled: the master node may not realize the node is lost.  In this case, restart presto on the master node so it will reset the discovery service.
-
-2) If the instance is still active, log into that instance, check the logs for errors, remove `/var/presto/data/java_pid*.hprof"` if it exists (it tends to fill up one of the disks), and restart presto-server on that instance (also `service sf-presto restart`).
-
-##### Hprof issues
-More frequently, the looker cluster worker has been getting "too many errors talking to a worker node" when it is under too much load. It seems to be that the workers are dumping hprof files and then after restart don't have enough disk space to run queries. Here are some unfollow helper commands for that situation.
-```
-export ASG_NAME=presto-partners-worker-infra-v6
-asgcommand run_command --asg_name ${ASG_NAME} --command "sudo ls -lah /var/presto/data/java_pid*.hprof"
-asgcommand run_command --asg_name ${ASG_NAME} --command "sudo rm /var/presto/data/java_pid*.hprof"
-asgcommand run_command --asg_name ${ASG_NAME} --command "sudo /etc/init.d/sf-presto restart"
-
-```
-
 #### Metastore issues (Most probably out of date.)
 
 (See https://github.com/stitchfix/aa-wiki/wiki/Data-Infrastructure-Runbook#hive-meta-store-service instead?)
