@@ -26,6 +26,4 @@
 
 ## Other repos
 [presto-query-logger](https://github.com/stitchfix/presto-query-logger)   
-[~presto-kinesis~](https://github.com/stitchfix/presto-kinesis) (no longer used).
-
 
